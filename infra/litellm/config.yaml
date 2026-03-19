@@ -1,0 +1,87 @@
+# LiteLLM proxy: the single gateway for every model call SENTINEL makes.
+# Aliases (model_name) are what the backend asks for; providers can change without code changes.
+
+model_list:
+  # Code solving and fix proposals
+  - model_name: solve
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_tokens: 4096
+
+  # Repo explanations, tours and chat
+  - model_name: explain
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Incident triage / confidence scoring: cheap and deterministic
+  - model_name: score
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+      temperature: 0
+
+  # Stakeholder narration scripts (technical / balanced / stakeholder, multi-language)
+  - model_name: narrate
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # Text to speech for tours and narrated videos
+  - model_name: tts
+    litellm_params:
+      model: openai/tts-1
+      api_key: os.environ/OPENAI_API_KEY
+    model_info:
+      mode: audio_speech
+
+  # Fallback targets, used when the primary provider errors or rate limits
+  - model_name: solve-fallback
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: explain-fallback
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+router_settings:
+  num_retries: 2
+  timeout: 60
+  retry_after: 2
+  allowed_fails: 3
+  cooldown_time: 30
+  # Redis lets several proxy replicas share rate-limit and cooldown state
+  redis_host: os.environ/REDIS_HOST
+  redis_port: os.environ/REDIS_PORT
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 60
+  fallbacks:
+    - solve: ["solve-fallback"]
+    - explain: ["explain-fallback"]
+  # Identical prompts are answered from cache: the cheapest token is the one never generated
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    ttl: 86400
+  # Every call becomes a Datadog log/metric with cost, tokens, latency and the billed user
+  callbacks: ["datadog"]
+  # Global ceiling across all users, a backstop behind the per-user caps below
+  max_budget: 1500
+  budget_duration: 30d
+  # Each new internal user starts with the $50 monthly allowance
+  default_internal_user_params:
+    max_budget: 50
+    budget_duration: 30d
+    models: ["solve", "explain", "score", "narrate", "tts"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  # Keep prompts and responses out of the spend logs; metadata and cost are enough for governance
+  store_prompts_in_spend_logs: false
