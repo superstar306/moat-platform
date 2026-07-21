@@ -1,0 +1,4 @@
+* @platform-engineering
+/infra/ @platform-engineering @cloud-platform
+/services/backend/src/llm/ @platform-engineering @security
+/services/backend/src/auth.ts @platform-engineering @security

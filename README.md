@@ -1,12 +1,26 @@
 # dev-sentinel
 
-Backend and infrastructure for Dev Sentinel, an assistant that helps developers onboard to repositories and
-turns production errors into Jira tickets while the owner is away.
+Backend and infrastructure for Dev Sentinel: repo intelligence, Datadog-to-Jira ticket automation, topology and
+health, change simulation. Every model call goes through a LiteLLM gateway so budgets, fallbacks, caching and
+telemetry live in one place.
 
-Planned scope for the first release:
+## Layout
 
-- Datadog incident intake that raises Jira tickets with a confidence gate and de-duplication.
-- Repo Q&A and a tour for new developers.
-- All model calls routed through a LiteLLM gateway with per-user monthly budgets.
+| Path | Purpose |
+| --- | --- |
+| `services/backend` | Ticket engine, confidence scorer, cost governor, injection guard, topology, change plans, learning library |
+| `infra/litellm` | Gateway config and image |
+| `infra/docker-compose.yml` | Local stack: Postgres, Redis, LiteLLM, backend |
+| `infra/scripts` | Gateway bootstrap and smoke test |
+| `docs` | Architecture, cost governance, threat model, decision records |
 
-Status: early development.
+## Develop
+
+```bash
+npm install
+npm test
+npm run dev
+```
+
+Local stack: `cp infra/litellm/.env.example infra/.env`, add provider keys, then
+`docker compose -f infra/docker-compose.yml up --build`.
