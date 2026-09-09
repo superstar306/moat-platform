@@ -1,0 +1,83 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [test, prod]
+        default: test
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "tag=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push images (tags are immutable)
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          docker build -f services/backend/Dockerfile -t "$REGISTRY/sentinel/backend:$TAG" .
+          docker build -t "$REGISTRY/sentinel/litellm:$TAG" infra/litellm
+          docker push "$REGISTRY/sentinel/backend:$TAG"
+          docker push "$REGISTRY/sentinel/litellm:$TAG"
+
+  apply:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - run: terraform init -input=false -backend-config=environments/${{ inputs.environment }}.backend.hcl
+      - name: Plan
+        run: |
+          terraform plan -input=false -out=tfplan \
+            -var-file=environments/${{ inputs.environment }}.tfvars \
+            -var "backend_image_tag=${{ needs.build.outputs.tag }}" \
+            -var "litellm_image_tag=${{ needs.build.outputs.tag }}"
+      - name: Apply
+        run: terraform apply -input=false tfplan
+
+  smoke:
+    needs: apply
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+          LITELLM_URL: ${{ vars.LITELLM_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: bash infra/scripts/smoke.sh
