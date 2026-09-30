@@ -1,6 +1,6 @@
-# dev-sentinel
+# moat-platform
 
-Backend and infrastructure for Dev Sentinel: repo intelligence, Datadog-to-Jira ticket automation, topology and
+Backend and infrastructure for MOAT: repo intelligence, Datadog-to-Jira ticket automation, topology and
 health, change simulation. Every model call goes through a LiteLLM gateway so budgets, fallbacks, caching and
 telemetry live in one place.
 

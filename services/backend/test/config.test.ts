@@ -23,7 +23,7 @@ describe('loadConfig', () => {
       REPO_ROOTS: 'api=/srv/api, web=/srv/web',
     });
     expect(c.allowedEmailDomains).toEqual(['example.com', 'corp.io']);
-    expect(c.jira?.projectKey).toBe('SENTINEL');
+    expect(c.jira?.projectKey).toBe('MOAT');
     expect(c.repoRoots).toEqual({ api: '/srv/api', web: '/srv/web' });
   });
 });

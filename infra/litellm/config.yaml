@@ -1,4 +1,4 @@
-# LiteLLM proxy: the single gateway for every model call SENTINEL makes.
+# LiteLLM proxy: the single gateway for every model call MOAT makes.
 # Aliases (model_name) are what the backend asks for; providers can change without code changes.
 
 model_list:

@@ -26,7 +26,7 @@ resource "aws_security_group" "alb" {
 
 resource "aws_security_group" "backend" {
   name_prefix = "${local.name}-backend-"
-  description = "SENTINEL backend tasks"
+  description = "MOAT backend tasks"
   vpc_id      = var.vpc_id
 
   # Outbound is open: Jira, Datadog, Microsoft Graph and the gateway are reached by name.

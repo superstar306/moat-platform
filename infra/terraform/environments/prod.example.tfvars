@@ -13,4 +13,4 @@ redis_node_type       = "cache.t4g.small"
 min_confidence        = 0.8
 
 jira_base_url = "https://example.atlassian.net"
-jira_email    = "sentinel-bot@example.com"
+jira_email    = "moat-bot@example.com"

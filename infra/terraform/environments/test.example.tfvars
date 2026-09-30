@@ -12,4 +12,4 @@ db_instance_class     = "db.t4g.micro"
 redis_node_type       = "cache.t4g.micro"
 
 jira_base_url = "https://example.atlassian.net"
-jira_email    = "sentinel-bot@example.com"
+jira_email    = "moat-bot@example.com"

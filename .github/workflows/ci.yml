@@ -62,11 +62,11 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
           load: true
-          tags: sentinel-${{ matrix.name }}:ci
+          tags: moat-${{ matrix.name }}:ci
       - name: Scan image
         uses: aquasecurity/trivy-action@0.24.0
         with:
-          image-ref: sentinel-${{ matrix.name }}:ci
+          image-ref: moat-${{ matrix.name }}:ci
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"

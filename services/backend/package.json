@@ -1,8 +1,8 @@
 {
-  "name": "@sentinel/backend",
+  "name": "@moat/backend",
   "version": "0.1.0",
   "private": true,
-  "description": "SENTINEL backend: ticket engine, cost governor, repo intelligence behind LiteLLM",
+  "description": "MOAT backend: ticket engine, cost governor, repo intelligence behind LiteLLM",
   "scripts": {
     "start": "ts-node -P tsconfig.json src/main.ts",
     "start:dev": "ts-node -P tsconfig.json src/main.ts"

@@ -77,7 +77,7 @@ export class TicketEngine {
         '',
         renderEvidenceText(incident),
       ].join('\n'),
-      labels: ['sentinel-ai-created', `service-${incident.service}`],
+      labels: ['moat-ai-created', `service-${incident.service}`],
       priority: PRIORITY[incident.severity],
       evidenceSvg: renderEvidenceSvg(incident),
     });
