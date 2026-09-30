@@ -1,15 +1,15 @@
 {
-  "name": "sentinel-platform",
+  "name": "moat-platform",
   "version": "0.1.0",
   "private": true,
-  "description": "SENTINEL: LLM gateway infrastructure and backend for repo intelligence and incident-to-ticket automation",
+  "description": "MOAT: LLM gateway infrastructure and backend for repo intelligence and incident-to-ticket automation",
   "workspaces": [
     "services/*"
   ],
   "scripts": {
     "test": "jest",
     "typecheck": "tsc --noEmit -p tsconfig.base.json",
-    "dev": "npm run start:dev -w @sentinel/backend"
+    "dev": "npm run start:dev -w @moat/backend"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",

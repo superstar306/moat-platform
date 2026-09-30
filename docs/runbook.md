@@ -6,10 +6,10 @@
 2. Copy `<env>.example.tfvars` to `<env>.tfvars` and fill in the VPC, subnets, certificate and email domains.
 3. `terraform init -backend-config=environments/<env>.backend.hcl && terraform apply` (first apply creates ECR and secrets; tasks stay unhealthy until step 4).
 4. Push images (the `deploy` workflow does this), then set the external secrets:
-   `aws secretsmanager put-secret-value --secret-id sentinel-<env>/anthropic-api-key --secret-string ...` for
+   `aws secretsmanager put-secret-value --secret-id moat-<env>/anthropic-api-key --secret-string ...` for
    `anthropic-api-key`, `openai-api-key`, `datadog-api-key`, `jira-api-token`.
 5. Create gateway identities: `LITELLM_MASTER_KEY=... bash infra/scripts/bootstrap-litellm.sh user1@example.com ...`,
-   then store the printed key as `sentinel-<env>/litellm-backend-key`.
+   then store the printed key as `moat-<env>/litellm-backend-key`.
 6. Restart the backend service and run `infra/scripts/smoke.sh`.
 
 ## Routine

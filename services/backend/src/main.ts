@@ -25,7 +25,7 @@ async function main(): Promise<void> {
 
   const app = buildApp({ config, engine, ticketStore, governor, ask: new AskService(llm, new LearningLibrary()) });
   await app.listen({ port: config.port, host: '0.0.0.0' });
-  console.log(JSON.stringify({ level: 'info', message: 'sentinel backend started', port: config.port }));
+  console.log(JSON.stringify({ level: 'info', message: 'moat backend started', port: config.port }));
 }
 
 void main();

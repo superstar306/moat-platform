@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates the gateway identities SENTINEL needs: a service key for the backend and per-user keys with the $50 cap.
+# Creates the gateway identities MOAT needs: a service key for the backend and per-user keys with the $50 cap.
 # Usage: LITELLM_URL=http://localhost:4000 LITELLM_MASTER_KEY=sk-... infra/scripts/bootstrap-litellm.sh [user@example.com ...]
 set -euo pipefail
 
@@ -10,7 +10,7 @@ budget="${MONTHLY_BUDGET_USD:-50}"
 call() { curl -fsS -X POST "$url$1" -H "authorization: Bearer $master" -H 'content-type: application/json' -d "$2"; }
 
 echo "Backend service key (no per-key cap; per-user spend is tracked via the user field)"
-call /key/generate '{"key_alias":"sentinel-backend","models":["solve","explain","score","narrate","tts"],"metadata":{"owner":"sentinel-backend"}}' \
+call /key/generate '{"key_alias":"moat-backend","models":["solve","explain","score","narrate","tts"],"metadata":{"owner":"moat-backend"}}' \
   | python3 -c 'import json,sys; print("LITELLM_API_KEY=" + json.load(sys.stdin)["key"])'
 
 for email in "$@"; do

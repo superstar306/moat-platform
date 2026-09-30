@@ -20,7 +20,7 @@ const schema = z
     JIRA_BASE_URL: z.string().url().optional(),
     JIRA_EMAIL: z.string().optional(),
     JIRA_API_TOKEN: z.string().optional(),
-    JIRA_PROJECT_KEY: z.string().default('SENTINEL'),
+    JIRA_PROJECT_KEY: z.string().default('MOAT'),
     REPO_ROOTS: z.string().default(''),
   })
   .superRefine((e, ctx) => {

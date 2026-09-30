@@ -23,7 +23,7 @@ const config = loadConfig({
 const sign = (body: string) => createHmac('sha256', config.webhookSecret).update(body).digest('hex');
 const token = (email: string, exp = Math.floor(Date.now() / 1000) + 600, secret = config.jwtSecret) => signToken({ sub: 'u1', email, exp }, secret);
 
-describe('sentinel backend API', () => {
+describe('moat backend API', () => {
   let app: FastifyInstance;
   let jira: InMemoryJira;
   let llm: FakeLlm;
@@ -42,7 +42,7 @@ describe('sentinel backend API', () => {
 
   const webhook = (payload: object, signature?: string) => {
     const body = JSON.stringify(payload);
-    return app.inject({ method: 'POST', url: '/webhooks/datadog', headers: { 'content-type': 'application/json', 'x-sentinel-signature': signature ?? sign(body) }, payload: body });
+    return app.inject({ method: 'POST', url: '/webhooks/datadog', headers: { 'content-type': 'application/json', 'x-moat-signature': signature ?? sign(body) }, payload: body });
   };
 
   it('serves health publicly', async () => {
@@ -59,7 +59,7 @@ describe('sentinel backend API', () => {
   it('turns a signed Datadog incident into a Jira ticket, then reports a duplicate', async () => {
     const first = await webhook(incident());
     expect(first.statusCode).toBe(201);
-    expect(first.json()).toMatchObject({ outcome: 'created', ticketKey: 'SENTINEL-1' });
+    expect(first.json()).toMatchObject({ outcome: 'created', ticketKey: 'MOAT-1' });
     const second = await webhook(incident({ id: 'evt-2' }));
     expect(second.statusCode).toBe(200);
     expect(second.json().outcome).toBe('duplicate');

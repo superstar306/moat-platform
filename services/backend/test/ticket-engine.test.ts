@@ -50,9 +50,9 @@ describe('ticket engine', () => {
   it('creates a Jira ticket on behalf of the owner with evidence attached', async () => {
     const { engine, jira } = setup(truePositive);
     const result = await engine.handle(incident());
-    expect(result).toMatchObject({ outcome: 'created', ticketKey: 'SENTINEL-1' });
+    expect(result).toMatchObject({ outcome: 'created', ticketKey: 'MOAT-1' });
     expect(jira.issues[0].description).toContain('Created by AI on behalf of Earl');
-    expect(jira.issues[0].labels).toContain('sentinel-ai-created');
+    expect(jira.issues[0].labels).toContain('moat-ai-created');
     expect(jira.issues[0].priority).toBe('High');
     expect(jira.issues[0].evidenceSvg).toContain('<svg');
   });
@@ -72,7 +72,7 @@ describe('ticket engine', () => {
     const { engine, llm, jira } = setup(truePositive);
     await engine.handle(incident());
     const again = await engine.handle(incident({ id: 'evt-2', message: 'TypeError: cannot read properties of undefined (reading "amount") order 9937' }));
-    expect(again).toEqual({ outcome: 'duplicate', ticketKey: 'SENTINEL-1' });
+    expect(again).toEqual({ outcome: 'duplicate', ticketKey: 'MOAT-1' });
     expect(llm.calls).toHaveLength(1);
     expect(jira.issues).toHaveLength(1);
   });

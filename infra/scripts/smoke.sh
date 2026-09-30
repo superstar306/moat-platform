@@ -16,6 +16,6 @@ code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$backend/webhooks/datadog
 echo "4. signed incident flows through scoring"
 body='{"id":"smoke-1","monitor":"smoke","service":"smoke","node":"infra","severity":"low","message":"GET /healthz returned 503","logs":[],"occurredAt":"2026-10-02T08:00:00.000Z","owner":{"name":"Smoke","email":"smoke@example.com"}}'
 sig=$(printf '%s' "$body" | openssl dgst -sha256 -hmac "$secret" -hex | awk '{print $NF}')
-curl -fsS -X POST "$backend/webhooks/datadog" -H 'content-type: application/json' -H "x-sentinel-signature: $sig" -d "$body" | grep -q 'suppressed'
+curl -fsS -X POST "$backend/webhooks/datadog" -H 'content-type: application/json' -H "x-moat-signature: $sig" -d "$body" | grep -q 'suppressed'
 
 echo "Smoke test passed."

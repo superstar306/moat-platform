@@ -38,10 +38,10 @@ jobs:
           REGISTRY: ${{ steps.ecr.outputs.registry }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          docker build -f services/backend/Dockerfile -t "$REGISTRY/sentinel/backend:$TAG" .
-          docker build -t "$REGISTRY/sentinel/litellm:$TAG" infra/litellm
-          docker push "$REGISTRY/sentinel/backend:$TAG"
-          docker push "$REGISTRY/sentinel/litellm:$TAG"
+          docker build -f services/backend/Dockerfile -t "$REGISTRY/moat/backend:$TAG" .
+          docker build -t "$REGISTRY/moat/litellm:$TAG" infra/litellm
+          docker push "$REGISTRY/moat/backend:$TAG"
+          docker push "$REGISTRY/moat/litellm:$TAG"
 
   apply:
     needs: build

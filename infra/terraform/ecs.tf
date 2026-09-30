@@ -32,7 +32,7 @@ resource "aws_service_discovery_service" "litellm" {
 
 resource "aws_cloudwatch_log_group" "service" {
   for_each          = toset(["backend", "litellm"])
-  name              = "/sentinel/${var.environment}/${each.key}"
+  name              = "/moat/${var.environment}/${each.key}"
   retention_in_days = var.log_retention_days
   kms_key_id        = aws_kms_key.main.arn
 }

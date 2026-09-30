@@ -1,6 +1,6 @@
 variable "project" {
   type    = string
-  default = "sentinel"
+  default = "moat"
 }
 
 variable "environment" {
@@ -106,7 +106,7 @@ variable "jira_email" {
 
 variable "jira_project_key" {
   type    = string
-  default = "SENTINEL"
+  default = "MOAT"
 }
 
 variable "log_retention_days" {

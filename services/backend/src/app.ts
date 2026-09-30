@@ -89,7 +89,7 @@ export function buildApp(deps: AppDeps): FastifyInstance {
   app.get('/health', async () => ({ status: 'ok' }));
 
   app.post('/webhooks/datadog', async (req, reply) => {
-    if (!verifySignature(config.webhookSecret, req.rawBody ?? '', req.headers['x-sentinel-signature'] as string | undefined)) {
+    if (!verifySignature(config.webhookSecret, req.rawBody ?? '', req.headers['x-moat-signature'] as string | undefined)) {
       throw unauthorized('Invalid webhook signature');
     }
     const incident = parse(incidentSchema, req.body);

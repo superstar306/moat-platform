@@ -8,7 +8,7 @@ describe('topology', () => {
   let root: string;
 
   beforeAll(() => {
-    root = mkdtempSync(join(tmpdir(), 'sentinel-topo-'));
+    root = mkdtempSync(join(tmpdir(), 'moat-topo-'));
     mkdirSync(join(root, 'services', 'payments'), { recursive: true });
     mkdirSync(join(root, 'node_modules', 'junk'), { recursive: true });
     mkdirSync(join(root, 'infra'));

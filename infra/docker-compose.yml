@@ -1,4 +1,4 @@
-# Local SENTINEL stack: gateway, state stores and backend.
+# Local MOAT stack: gateway, state stores and backend.
 #   cp litellm/.env.example .env   (then add provider keys)
 #   docker compose up --build
 

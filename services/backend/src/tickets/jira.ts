@@ -19,7 +19,7 @@ export interface JiraClient {
 export class InMemoryJira implements JiraClient {
   readonly issues: (JiraIssueInput & JiraIssue)[] = [];
   async createIssue(input: JiraIssueInput): Promise<JiraIssue> {
-    const key = `SENTINEL-${this.issues.length + 1}`;
+    const key = `MOAT-${this.issues.length + 1}`;
     const issue = { key, url: `https://jira.invalid/browse/${key}` };
     this.issues.push({ ...input, ...issue });
     return issue;
