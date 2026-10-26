@@ -47,7 +47,8 @@ function parse<T extends z.ZodTypeAny>(schema: T, data: unknown): z.infer<T> {
 
 export function buildApp(deps: AppDeps): FastifyInstance {
   const { config } = deps;
-  const app = Fastify({ logger: false });
+  // incidents and questions are small; refuse anything bigger before parsing it
+  const app = Fastify({ logger: false, bodyLimit: 262_144 });
   /** Open incidents feed the topology colours until they are resolved. */
   const openIncidents: Incident[] = [];
 
