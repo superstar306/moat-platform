@@ -73,6 +73,9 @@ export function buildApp(deps: AppDeps): FastifyInstance {
     } else if (err instanceof LlmError) {
       status = 502;
       body = { code: 'LLM_UPSTREAM_ERROR', message: 'The model gateway rejected the request', errors: [] };
+    } else if ((err as { statusCode?: number }).statusCode === 413) {
+      status = 413;
+      body = { code: 'PAYLOAD_TOO_LARGE', message: 'Request body is too large', errors: [] };
     } else if ((err as { statusCode?: number }).statusCode === 400) {
       status = 400;
       body = { code: 'BAD_REQUEST', message: 'Malformed request', errors: [] };
