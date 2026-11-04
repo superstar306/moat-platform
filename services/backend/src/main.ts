@@ -26,6 +26,14 @@ async function main(): Promise<void> {
   const app = buildApp({ config, engine, ticketStore, governor, ask: new AskService(llm, new LearningLibrary()) });
   await app.listen({ port: config.port, host: '0.0.0.0' });
   console.log(JSON.stringify({ level: 'info', message: 'moat backend started', port: config.port }));
+
+  // ECS sends SIGTERM on deploys: stop accepting requests and let in-flight ones finish
+  for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+    process.once(signal, () => {
+      console.log(JSON.stringify({ level: 'info', message: 'shutting down', signal }));
+      void app.close().then(() => process.exit(0));
+    });
+  }
 }
 
 void main();
