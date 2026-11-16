@@ -172,6 +172,10 @@ resource "aws_ecs_service" "litellm" {
     aws_secretsmanager_secret_version.external,
     aws_iam_role_policy.execution_secrets,
   ]
+
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
 }
 
 resource "aws_ecs_service" "backend" {
@@ -199,4 +203,9 @@ resource "aws_ecs_service" "backend" {
   }
 
   depends_on = [aws_lb_listener.https, aws_ecs_service.litellm]
+
+  # autoscaling owns the running count after the first apply
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
 }
