@@ -23,3 +23,10 @@
 - Gateway 5xx rate and p95 latency; provider fallback rate rising.
 - Daily LLM spend versus forecast; any user above 80% of budget.
 - Tickets created per hour (a spike means a scoring or dedup regression); suppressed ratio dropping to zero.
+
+## Troubleshooting
+
+- **Tasks stuck in PENDING / secret not found:** an external secret still holds `REPLACE_ME` or was never created; populate it and force a new deployment.
+- **Gateway returns 400 ExceededBudget:** the user hit their $50 allowance. Check `GET /budget`; raise it per user with `/user/update` on the gateway if justified.
+- **Tickets not being created:** check the suppressed ratio in Datadog and the `MIN_CONFIDENCE` setting before suspecting the webhook; unsigned requests return 401.
+- **Backend returns 502 LLM_UPSTREAM_ERROR:** look at the gateway logs for provider errors; fallbacks should have absorbed a single provider outage.
