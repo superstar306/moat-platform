@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.0 (2026-12-10)
+- Backend rejects oversized request bodies (413) and shuts down gracefully on SIGTERM.
+- Terraform: CPU autoscaling for backend and gateway, CloudWatch alarms with an encrypted SNS topic.
+- Dependabot, PR template, contributing and security notes; ADRs for the gateway, the confidence gate and the thin backend.
+
 ## v0.2.0 (2026-10-02)
 - Project renamed from Dev Sentinel to MOAT; the platform now targets the desktop client.
 - AWS infrastructure as code: KMS, Secrets Manager, RDS, ElastiCache, ECR, ECS Fargate, internal ALB.
